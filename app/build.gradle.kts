@@ -16,7 +16,11 @@ kotlin {
 
 android {
     namespace = "org.michaelbel.nss"
-    compileSdk = libs.versions.compile.sdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compile.sdk.get().toInt()) {
+            minorApiLevel = libs.versions.compile.minor.sdk.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "org.michaelbel.nss"
